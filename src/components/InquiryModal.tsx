@@ -5,7 +5,7 @@ import { InquiryRecord, Lang, OFFICE_INFO } from '../data/properties';
 interface InquiryModalProps {
   lang: Lang;
   mode: 'form' | 'history';
-  intent: 'visit' | 'apply' | 'land' | 'office';
+  intent: 'visit' | 'apply' | 'land' | 'loan' | 'office';
   propertyTitle: string;
   priceLabel: string;
   savedInquiries: InquiryRecord[];
@@ -53,9 +53,13 @@ export function InquiryModal({
           ? lang === 'hi'
             ? 'लैंड खरीद-बिक्री संपर्क'
             : 'Land Purchase / Sale Inquiry'
-          : lang === 'hi'
-            ? 'साइट / ऑफिस विजिट बुक करें'
-            : 'Book Site / Office Visit';
+          : intent === 'loan'
+            ? lang === 'hi'
+              ? 'फास्ट होम / पर्सनल लोन आवेदन'
+              : 'Fast Home / Personal Loan Application'
+            : lang === 'hi'
+              ? 'साइट / ऑफिस विजिट बुक करें'
+              : 'Book Site / Office Visit';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -267,7 +271,7 @@ export function InquiryModal({
                   type="submit"
                   className="flex-1 py-3 px-5 text-sm font-medium text-white bg-[#14532D] hover:bg-[#0F3F22] rounded-md transition-colors cursor-pointer"
                 >
-                  {intent === 'apply'
+                  {intent === 'apply' || intent === 'loan'
                     ? lang === 'hi'
                       ? 'आवेदन जमा करें'
                       : 'Submit Application'

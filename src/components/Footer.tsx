@@ -69,6 +69,16 @@ export function Footer({ lang }: FooterProps) {
                   {t.navLand}
                 </a>
               </li>
+              <li>
+                <a href="#loans" className="hover:text-white transition-colors">
+                  {t.navLoan}
+                </a>
+              </li>
+              <li>
+                <a href="#office" className="hover:text-white transition-colors">
+                  {t.navOffice}
+                </a>
+              </li>
             </ul>
           </div>
 

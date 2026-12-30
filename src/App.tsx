@@ -10,6 +10,7 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { InquiryModal } from './components/InquiryModal';
 import { LandSection } from './components/LandSection';
+import { LoanSection } from './components/LoanSection';
 import { MediaLightbox } from './components/MediaLightbox';
 import { NewHomesSection } from './components/NewHomesSection';
 import { OfficeSection } from './components/OfficeSection';
@@ -35,7 +36,7 @@ const LANG_STORAGE_KEY = 'om_hari_lang_v1';
 interface ModalState {
   open: boolean;
   mode: 'form' | 'history';
-  intent: 'visit' | 'apply' | 'land' | 'office';
+  intent: 'visit' | 'apply' | 'land' | 'loan' | 'office';
   propertyTitle: string;
   priceLabel: string;
 }
@@ -136,7 +137,7 @@ export default function App() {
   };
 
   const handleOpenInquiry = (
-    intent: 'visit' | 'apply' | 'land' | 'office',
+    intent: 'visit' | 'apply' | 'land' | 'loan' | 'office',
     propertyTitle: string,
     priceLabel: string
   ) => {
@@ -225,6 +226,11 @@ export default function App() {
         <LandSection
           lang={lang}
           onInquiry={(intent, title, price) => handleOpenInquiry(intent, title, price)}
+        />
+
+        <LoanSection
+          lang={lang}
+          onApplyLoan={(title, summary) => handleOpenInquiry('loan', title, summary)}
         />
 
         <OfficeSection lang={lang} onAddInquiry={handleAddInquiry} />

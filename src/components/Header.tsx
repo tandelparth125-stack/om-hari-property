@@ -16,7 +16,7 @@ export function Header({ lang, onBookVisit }: HeaderProps) {
     { href: '#new-homes', label: t.navHomes },
     { href: '#rental-flats', label: t.navFlats },
     { href: '#land', label: t.navLand },
-    { href: '#office', label: t.navOffice },
+    { href: '#loans', label: t.navLoan },
   ];
 
   return (

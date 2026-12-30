@@ -78,7 +78,7 @@ export interface LandParcelListing {
 export interface InquiryRecord {
   id: string;
   createdAt: string;
-  intent: 'visit' | 'apply' | 'land' | 'office';
+  intent: 'visit' | 'apply' | 'land' | 'loan' | 'office';
   propertyTitle: string;
   name: string;
   phone: string;
@@ -568,6 +568,7 @@ export const COPY = {
     navHomes: 'न्यू होम',
     navFlats: 'फ्लैट किराया',
     navLand: 'लैंड',
+    navLoan: 'लोन',
     navOffice: 'ऑफिस',
     navCta: 'विजिट बुक करें',
     langToggle: 'English',
@@ -597,6 +598,9 @@ export const COPY = {
     landTitle: 'लैंड (ज़मीन की खरीद-बिक्री)',
     landSubtitle:
       '1 बीघा से 300 बीघा तक कृषि, आवासीय, हाईवे-टच और इंडस्ट्रियल भूमि की सत्यापित जानकारी।',
+    loanTitle: 'फास्ट होम और पर्सनल लोन',
+    loanSubtitle:
+      'कम दस्तावेज़ और तेज़ बैंक समन्वय के साथ होम लोन व पर्सनल लोन की सीधी सहायता — नीचे EMI जांचें और अप्लाई करें।',
     officeTitle: 'हमारा ऑफिस विजिट करें',
     officeSubtitle:
       'प्रॉपर्टी दस्तावेज़ देखने, लोकेशन समझने और सीधी सलाह लेने के लिए हमारे विजल्पुर कार्यालय में अवश्य पधारें।',
@@ -619,6 +623,7 @@ export const COPY = {
     navHomes: 'New Homes',
     navFlats: 'Rent Flats',
     navLand: 'Land',
+    navLoan: 'Loans',
     navOffice: 'Office',
     navCta: 'Book Visit',
     langToggle: 'हिंदी',
@@ -648,6 +653,9 @@ export const COPY = {
     landTitle: 'Land (Buy & Sell)',
     landSubtitle:
       'Verified land availability from 1 Bigha to 300 Bigha across agricultural, residential, highway, and industrial corridors.',
+    loanTitle: 'Fast Home & Personal Loans',
+    loanSubtitle:
+      'Quick bank coordination and minimal paperwork for home and personal loans — estimate your EMI and apply directly below.',
     officeTitle: 'Visit Our Office',
     officeSubtitle:
       'Meet us in person at our Vijalpore office to inspect property records, discuss requirements, and schedule site visits.',

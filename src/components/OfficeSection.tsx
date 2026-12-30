@@ -14,7 +14,7 @@ export function OfficeSection({ lang, onAddInquiry }: OfficeSectionProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [preferredDate, setPreferredDate] = useState('');
-  const [topic, setTopic] = useState<'home' | 'flat' | 'land'>('home');
+  const [topic, setTopic] = useState<'home' | 'flat' | 'land' | 'loan'>('home');
   const [error, setError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
@@ -56,9 +56,13 @@ export function OfficeSection({ lang, onAddInquiry }: OfficeSectionProps) {
           ? lang === 'hi'
             ? 'ऑफिस विजिट — किराए का फ्लैट'
             : 'Office Visit — Rental Flat'
-          : lang === 'hi'
-            ? 'ऑफिस विजिट — लैंड (1–300 बीघा)'
-            : 'Office Visit — Land (1–300 Bigha)';
+          : topic === 'land'
+            ? lang === 'hi'
+              ? 'ऑफिस विजिट — लैंड (1–300 बीघा)'
+              : 'Office Visit — Land (1–300 Bigha)'
+            : lang === 'hi'
+              ? 'ऑफिस विजिट — फास्ट होम / पर्सनल लोन'
+              : 'Office Visit — Fast Home / Personal Loan';
 
     onAddInquiry({
       intent: 'office',
@@ -81,7 +85,7 @@ export function OfficeSection({ lang, onAddInquiry }: OfficeSectionProps) {
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="max-w-2xl">
           <p className="text-sm font-medium text-[#14532D] mb-2">
-            {lang === 'hi' ? '04. प्रत्यक्ष परामर्श' : '04. In-Person Consultation'}
+            {lang === 'hi' ? '05. प्रत्यक्ष परामर्श' : '05. In-Person Consultation'}
           </p>
           <h2
             className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold text-[#0F172A] tracking-tight"
@@ -300,7 +304,9 @@ export function OfficeSection({ lang, onAddInquiry }: OfficeSectionProps) {
                     </label>
                     <select
                       value={topic}
-                      onChange={(e) => setTopic(e.target.value as 'home' | 'flat' | 'land')}
+                      onChange={(e) =>
+                        setTopic(e.target.value as 'home' | 'flat' | 'land' | 'loan')
+                      }
                       className="w-full px-3.5 py-2.5 text-sm bg-white border border-[#CBD5E1] rounded-md text-[#0F172A] focus:border-[#14532D]"
                     >
                       <option value="home">
@@ -317,6 +323,11 @@ export function OfficeSection({ lang, onAddInquiry }: OfficeSectionProps) {
                         {lang === 'hi'
                           ? 'लैंड खरीद-बिक्री (1 – 300 बीघा)'
                           : 'Land Buy / Sell (1 – 300 Bigha)'}
+                      </option>
+                      <option value="loan">
+                        {lang === 'hi'
+                          ? 'फास्ट होम या पर्सनल लोन सहायता'
+                          : 'Fast Home or Personal Loan Support'}
                       </option>
                     </select>
                   </div>
